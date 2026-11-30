@@ -171,3 +171,7 @@ The workflow uses the token GitHub Actions provides.
 ## License
 
 [MIT](LICENSE). Repository data comes from the public GitHub API.
+
+## Also by the author
+
+[JobGambit](https://github.com/Joshi595/JobGambit): finds jobs and writes a CV and cover letter for each one with the AI plan you already pay for. Runs on your own computer, MIT.
