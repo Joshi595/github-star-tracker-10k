@@ -9,6 +9,18 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--topbar-height) + 16px);
+  scrollbar-color: var(--border-strong) var(--bg);
+  accent-color: var(--accent);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--text);
+}
+
+input,
+textarea {
+  caret-color: var(--accent);
 }
 
 body {
@@ -72,6 +84,7 @@ a {
 a:hover {
   color: var(--accent-strong);
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 button,
@@ -178,10 +191,17 @@ main.shell {
 
 .brand {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 15px;
   font-weight: 600;
+}
+
+.brand .icon {
+  color: var(--star);
 }
 
 .brand:hover {
@@ -275,13 +295,17 @@ main.shell {
 .palette-button {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 6px;
   height: 32px;
-  padding: 0 8px 0 12px;
+  padding: 0 8px 0 10px;
   border: 1px solid var(--border);
   border-radius: var(--radius-s);
   background: var(--surface);
   color: var(--text-3);
+}
+
+.palette-button kbd {
+  margin-left: 12px;
 }
 
 .palette-button:hover {
@@ -312,12 +336,19 @@ main.shell {
   padding-block: 20px 28px;
 }
 
-.eyebrow {
+/* A link back to the parent page, above a detail page's title. */
+.crumbs {
   color: var(--text-3);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.crumbs a {
+  color: var(--text-2);
+}
+
+.crumbs::after {
+  margin-left: 6px;
+  content: '/' / '';
 }
 
 .lede {
@@ -372,10 +403,9 @@ main.shell {
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
-  border: 1px solid var(--border-strong);
-  border-left: 3px solid var(--star);
+  border: 1px solid color-mix(in srgb, var(--star) 45%, var(--border));
   border-radius: var(--radius-s);
-  background: var(--surface);
+  background: color-mix(in srgb, var(--star) 7%, var(--surface));
   color: var(--text-2);
 }
 
@@ -698,24 +728,15 @@ input::placeholder {
   color: var(--accent);
 }
 
-/* Below this width the header has no room for the Star link. The footer still links to the
-   repository on every page. */
-@media (max-width: 960px) {
-  .star-link {
+/* Shortcut hints only help on screens that usually come with a keyboard. */
+@media (max-width: 1024px) {
+  .palette-button kbd {
     display: none;
   }
 }
 
-@media (max-width: 760px) {
-  .palette-button {
-    padding-inline: 8px;
-  }
-
-  .palette-button kbd {
-    display: none;
-  }
-
-  /* Keep the primary navigation on its own line below the brand and actions. */
+/* Below this the navigation no longer fits beside the brand and actions. */
+@media (max-width: 880px) {
   .topbar-inner {
     flex-wrap: wrap;
     gap: 0 12px;
@@ -738,6 +759,36 @@ input::placeholder {
   }
 }
 
+/* Phones: the actions keep their accessible names; only the visible labels go. */
+@media (max-width: 480px) {
+  .icon-button.star-link,
+  .palette-button {
+    width: 32px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .star-link span,
+  .palette-button span {
+    display: none;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand-lead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 360px) {
   .topbar-inner {
     column-gap: 8px;
@@ -745,6 +796,10 @@ input::placeholder {
 
   .brand {
     font-size: 13px;
+  }
+
+  .topbar-actions {
+    gap: 4px;
   }
 
   .nav {

@@ -16,7 +16,7 @@ import { collectionPath, comparePath, explorePath, href, repoPath } from '../../
 import { MAX_COMPARE, useCompare } from '../../lib/storage';
 import { alignToDates, gainSinceCommonStart } from '../../lib/chart';
 import { SaveButton } from '../shortlist/SaveButton';
-import { CloseIcon } from '../ui/icons';
+import { CloseIcon, StarIcon } from '../ui/icons';
 import { TrendChart } from '../ui/TrendChart';
 
 const SUGGESTION_LIMIT = 6;
@@ -280,7 +280,10 @@ export function CompareApp({ guides }: { guides: Guide[] }) {
                     }}
                   >
                     <span>{repo.name}</span>
-                    <span class="palette-detail">★ {formatCompact(repo.stars)}</span>
+                    <span class="palette-detail">
+                      <StarIcon />
+                      {formatCompact(repo.stars)}
+                    </span>
                   </button>
                 </li>
               ))}

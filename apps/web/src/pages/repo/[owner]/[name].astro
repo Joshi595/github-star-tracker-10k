@@ -63,7 +63,6 @@ const deltas = [
     <header class="repo-head">
       <img src={repo.avatar_url ?? `https://github.com/${repo.owner}.png?size=128`} alt="" width="64" height="64" />
       <div>
-        <p class="eyebrow">#{formatNumber(repo.rank)} of {formatNumber(snapshot.repository_count)} by stars</p>
         <h1><span class="row-owner">{repo.owner}/</span>{shortName}</h1>
         <p class="lede">{repo.description ?? 'No description provided.'}</p>
         <div class="button-row">
@@ -82,7 +81,11 @@ const deltas = [
       </div>
     </header>
 
-    <dl class="stats stats-wide">
+    <dl class="stats stats-wide stats-five">
+      <div class="stat">
+        <dt>Rank by stars</dt>
+        <dd>#{formatNumber(repo.rank)} <small>of {formatNumber(snapshot.repository_count)}</small></dd>
+      </div>
       <div class="stat"><dt>Stars</dt><dd>{formatNumber(repo.stars)}</dd></div>
       <div class="stat"><dt>Forks</dt><dd>{formatNumber(repo.forks)}</dd></div>
       <div class="stat">

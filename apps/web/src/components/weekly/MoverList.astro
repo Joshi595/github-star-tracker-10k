@@ -2,6 +2,7 @@
 import { repoById } from '../../lib/data';
 import { formatCompact } from '../../lib/format';
 import { repoPath } from '../../lib/paths';
+import { StarIcon } from '../ui/icons';
 
 interface Item {
   id: number;
@@ -31,7 +32,7 @@ const link = (item: Item) => (repoById(item.id) ? repoPath(item.name) : `https:/
         <li>
           <span class="mover-rank">{index + 1}</span>
           <a href={link(item)}>{item.name}</a>
-          <span class="mover-stars">★ {formatCompact(item.stars)}</span>
+          <span class="mover-stars"><StarIcon />{formatCompact(item.stars)}</span>
           {item.figure && <span class="mover-figure">{item.figure}</span>}
         </li>
       ))}

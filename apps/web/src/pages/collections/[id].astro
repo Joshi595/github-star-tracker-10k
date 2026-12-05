@@ -36,11 +36,11 @@ const items = collection.entries.flatMap((entry) => {
 
 <Base title={collection.title} description={collection.description}>
   <header class="page-head">
-    <p class="eyebrow"><a href={href('/collections/')}>Guides</a> · For {collection.audience.toLowerCase()}</p>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/collections/')}>Guides</a></nav>
     <h1>{collection.title}</h1>
     <p class="lede">{collection.description}</p>
     <p class="hint">
-      {`Last reviewed ${formatDate(collection.last_reviewed)}. `}
+      {`For ${collection.audience.toLowerCase()}, last reviewed ${formatDate(collection.last_reviewed)}. `}
       <a href={explorePath({ collection: collection.id })}>Open in the explorer</a> to search and filter within it.
     </p>
   </header>

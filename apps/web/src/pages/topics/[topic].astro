@@ -24,7 +24,7 @@ const shown = group.repos.slice(0, PAGE_LIMIT);
   description={`The ${formatNumber(group.repos.length)} most-starred GitHub repositories tagged ${group.label}.`}
 >
   <header class="page-head">
-    <p class="eyebrow"><a href={href('/topics/')}>Topics</a></p>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/topics/')}>Topics</a></nav>
     <h1>{group.label}</h1>
     <p class="lede">
       {formatNumber(group.repos.length)} repositories with 10k+ stars are tagged <code>{group.label}</code>.

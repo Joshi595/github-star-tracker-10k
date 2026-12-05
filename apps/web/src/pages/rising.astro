@@ -65,7 +65,7 @@ const sections = [
     id: 'climbers',
     title: 'Biggest rank climbers, 7 days',
     blurb: 'Places gained in the overall star ranking.',
-    items: climbers.map(({ repo, value }) => ({ repo, highlight: `▲ ${formatNumber(value)} places` })),
+    items: climbers.map(({ repo, value }) => ({ repo, highlight: `+${formatNumber(value)} ${value === 1 ? 'place' : 'places'}` })),
   },
   {
     id: 'month',
@@ -79,14 +79,13 @@ const velocitySection = {
   id: 'velocity',
   title: 'Fastest to get here',
   blurb: 'Stars per day since the repository was created. Needs no history, so it is available from day one.',
-  items: velocity.map(({ repo, value }) => ({ repo, highlight: `${formatNumber(Math.round(value))} ★ / day` })),
+  items: velocity.map(({ repo, value }) => ({ repo, highlight: `${formatNumber(Math.round(value))} stars / day` })),
 };
 const allSections = [...sections, velocitySection];
 ---
 
 <Base title="Rising" description="The GitHub repositories gaining stars fastest: weekly and monthly gainers, new entrants to the 10k club, and rank climbers.">
   <header class="page-head">
-    <p class="eyebrow">Momentum</p>
     <h1>What is rising</h1>
     <p class="lede">
       A star count tells you where a project stands. These lists show where it is heading, using the daily snapshots

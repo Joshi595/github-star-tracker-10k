@@ -2,7 +2,8 @@
 import { Explorer } from '../components/explorer/Explorer';
 import Base from '../layouts/Base.astro';
 import { featuredGuides, getSiteIndex, getSnapshot, rowOf } from '../lib/data';
-import { collectionPath } from '../lib/paths';
+import { formatNumber } from '../lib/format';
+import { collectionPath, href } from '../lib/paths';
 
 const INITIAL_ROWS = 50;
 const FACET_TOPICS = 60;
@@ -17,6 +18,7 @@ const count = (values: string[]) => {
 };
 const languageCounts = count(snapshot.repositories.flatMap((repo) => repo.language ?? []));
 const topicCounts = count(snapshot.repositories.flatMap((repo) => repo.topics));
+const newcomers = snapshot.repositories.filter((repo) => repo.momentum.is_new).length;
 
 // Enough for a useful first paint; the island swaps in exact facets once the dataset loads.
 const facets = {
@@ -28,17 +30,33 @@ const facets = {
 ---
 
 <Base>
-  <h1 class="visually-hidden">GitHub repositories with 10,000+ stars</h1>
-  {guides.length > 0 && (
-    <section class="featured-guides" aria-labelledby="featured-guides">
-      <h2 id="featured-guides">Choose a tool</h2>
-      <ul class="featured-guide-links">
-        {guides.map((guide) => (
-          <li><a href={collectionPath(guide.id)}>{guide.title}</a></li>
-        ))}
-      </ul>
-    </section>
-  )}
+  <header class="home-head">
+    <h1>
+      <span class="home-count">{formatNumber(snapshot.repository_count)}</span>
+      {` GitHub repositories have ${formatNumber(snapshot.minimum_stars)}+ stars`}
+    </h1>
+    <p class="lede">
+      {'Ranked by stars and refreshed every day. '}
+      {newcomers > 0 && (
+        <>
+          <a href={href('/rising/#new')}>
+            {formatNumber(newcomers)} crossed {formatNumber(snapshot.minimum_stars)} stars
+          </a>
+          {' in the last two weeks.'}
+        </>
+      )}
+    </p>
+    {guides.length > 0 && (
+      <section class="featured-guides" aria-labelledby="featured-guides">
+        <h2 id="featured-guides">Choose a tool</h2>
+        <ul class="featured-guide-links">
+          {guides.map((guide) => (
+            <li><a href={collectionPath(guide.id)}>{guide.title}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </header>
   <Explorer
     client:load
     initialRepos={snapshot.repositories.slice(0, INITIAL_ROWS).map(rowOf)}

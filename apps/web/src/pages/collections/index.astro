@@ -18,13 +18,13 @@ const collections = getSnapshot().collections.filter((collection) => !featured.i
       [...featured, ...collections].map((collection) => (
         <li>
           <a class="card" href={collectionPath(collection.id)}>
-            <span class="eyebrow">{collection.audience}</span>
             <h2>{collection.title}</h2>
             <p>{collection.description}</p>
             <span class="card-foot">
               {collection.decisions?.length
                 ? `${collection.decisions.length} ${collection.decisions.length === 1 ? 'decision' : 'decisions'}`
                 : `${collection.entries.length} ${collection.entries.length === 1 ? 'repository' : 'repositories'}`}
+              {` for ${collection.audience.toLowerCase()}`}
             </span>
           </a>
         </li>

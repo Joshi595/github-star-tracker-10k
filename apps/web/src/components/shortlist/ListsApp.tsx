@@ -117,11 +117,11 @@ export function ListsApp() {
 
       {shared && (
         <section class="panel shared-list">
-          <p class="eyebrow">Shared with you</p>
           <h2>{shared.name}</h2>
           <p class="hint">
-            {shared.repoIds.length} {shared.repoIds.length === 1 ? 'repository' : 'repositories'}.
-            Save a copy to keep it in this browser.
+            Shared with you: {shared.repoIds.length}{' '}
+            {shared.repoIds.length === 1 ? 'repository' : 'repositories'}. Save a copy to keep it in
+            this browser.
           </p>
           <div class="button-row">
             <button type="button" class="button button-primary" onClick={saveShared}>
