@@ -5,6 +5,11 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Joshi595/github-star-tracker-10k/actions/workflows/publish.yml"><img src="https://github.com/Joshi595/github-star-tracker-10k/actions/workflows/publish.yml/badge.svg" alt="Daily publish status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Joshi595/github-star-tracker-10k" alt="MIT license"></a>
+</p>
+
+<p align="center">
   Explore every public GitHub repository with <strong>10,000+ stars</strong> and see which ones are rising. Updated daily.
 </p>
 
@@ -16,6 +21,16 @@
 - **[See what’s rising](https://joshi595.github.io/github-star-tracker-10k/rising/)** with star history charts and weekly and monthly rankings. Follow the [weekly reports](https://joshi595.github.io/github-star-tracker-10k/weekly/) or subscribe via [RSS](https://joshi595.github.io/github-star-tracker-10k/weekly/feed.xml).
 - **[Compare repositories](https://joshi595.github.io/github-star-tracker-10k/compare/)** side by side. Check releases, issues, and similar projects, or browse the [tool guides](https://joshi595.github.io/github-star-tracker-10k/collections/) to weigh trade-offs.
 - **Save what you find** in browser-based shortlists you can share or export as Markdown. Enter a GitHub username to see which popular repositories it has starred and discover related projects.
+
+If the site saves you time, [star the repository](https://github.com/Joshi595/github-star-tracker-10k). Stars are how other developers find it.
+
+## Rising this week
+
+<!-- RISING:START -->
+Filled in by the weekly refresh.
+<!-- RISING:END -->
+
+See every [weekly report](https://joshi595.github.io/github-star-tracker-10k/weekly/) on the site, or follow the [RSS feed](https://joshi595.github.io/github-star-tracker-10k/weekly/feed.xml).
 
 ## Rankings on GitHub
 
@@ -134,6 +149,16 @@ The table below and the [lists by domain](lists/) are refreshed weekly.
 <!-- TOP:END -->
 
 </details>
+
+## How it compares
+
+| Project | What it gives you | What this adds |
+| --- | --- | --- |
+| [GitHub Trending](https://github.com/trending) | What is popular today, this week or this month | The whole 10,000+ star catalog, kept with daily history |
+| [EvanLi/Github-Ranking](https://github.com/EvanLi/Github-Ranking) | Daily top-100 lists by stars and forks, per language | Search and filters across every tracked repository, trends and comparison |
+| [star-history](https://github.com/star-history/star-history) | A star chart for repositories you already know | Finding the repositories first, then charting them |
+
+Two related services have wound down: [Gitstar Ranking](https://github.com/k0kubun/gitstar-ranking) stopped on November 2, 2026, and [OSS Insight](https://ossinsight.io/blog/ossinsight-is-shutting-down) became a read-only archive on December 4, 2026. If you used either for star rankings, the explorer and the [JSON snapshot](https://joshi595.github.io/github-star-tracker-10k/data/snapshot.json) cover that part.
 
 ## Run it locally
 

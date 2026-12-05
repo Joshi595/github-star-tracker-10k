@@ -27,13 +27,9 @@ jobs:
 
       - run: npm ci
 
-      - name: Fetch repositories from GitHub
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm run pipeline -- fetch
-
-      # History is the publish workflow's job; this run only needs the current ranking.
-      - run: npm run pipeline -- build --no-history
+      # The deployed site's snapshot already holds the ranking and the weekly reports.
+      - name: Download the published snapshot
+        run: npm run pipeline -- pull --url "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/"
 
       - run: npm run pipeline -- readme
 

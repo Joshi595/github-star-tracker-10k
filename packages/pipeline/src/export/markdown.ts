@@ -4,8 +4,11 @@ export const TOP_START_MARKER = '<!-- TOP:START -->';
 export const TOP_END_MARKER = '<!-- TOP:END -->';
 export const STATS_START_MARKER = '<!-- STATS:START -->';
 export const STATS_END_MARKER = '<!-- STATS:END -->';
+export const RISING_START_MARKER = '<!-- RISING:START -->';
+export const RISING_END_MARKER = '<!-- RISING:END -->';
 
 const README_TOP_COUNT = 100;
+const README_RISING_COUNT = 10;
 const DOMAIN_LIST_COUNT = 200;
 const DESCRIPTION_LIMIT = 160;
 
@@ -60,7 +63,29 @@ export function updateReadme(readme: string, snapshot: Snapshot): string {
     `${formatNumber(snapshot.minimum_stars)}+ stars, as of **${date}**.`;
   const table = renderRepoTable(snapshot.repositories.slice(0, README_TOP_COUNT));
   const withStats = replaceSection(readme, STATS_START_MARKER, STATS_END_MARKER, stats);
-  return replaceSection(withStats, TOP_START_MARKER, TOP_END_MARKER, table);
+  const withTop = replaceSection(withStats, TOP_START_MARKER, TOP_END_MARKER, table);
+  return replaceSection(withTop, RISING_START_MARKER, RISING_END_MARKER, renderRising(snapshot));
+}
+
+/** The top gainers of the latest finished week, or of the running week until one has finished. */
+export function renderRising(snapshot: Snapshot): string {
+  const report = snapshot.weekly.find((candidate) => candidate.final) ?? snapshot.weekly[0];
+  if (!report) return 'The first weekly report appears once two weeks of data exist.';
+  const rows = report.gainers
+    .slice(0, README_RISING_COUNT)
+    .map(
+      (mover, index) =>
+        `| ${index + 1} | [${escapeCell(mover.name)}](https://github.com/${mover.name}) | ` +
+        `+${formatNumber(mover.gain)} | ${formatNumber(mover.stars)} |`,
+    );
+  return [
+    `Week of ${report.start} to ${report.end}: **${formatNumber(report.total_gain)}** stars ` +
+      `gained across ${formatNumber(report.repository_count)} repositories.`,
+    '',
+    '| # | Repository | Gained | Stars |',
+    '| ---: | --- | ---: | ---: |',
+    ...rows,
+  ].join('\n');
 }
 
 function domainList(domain: DomainSummary, snapshot: Snapshot): string {
