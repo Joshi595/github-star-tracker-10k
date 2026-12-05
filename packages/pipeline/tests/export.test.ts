@@ -10,7 +10,10 @@ import {
   escapeCell,
   renderDomainLists,
   renderRepoTable,
+  renderRising,
   replaceSection,
+  RISING_END_MARKER,
+  RISING_START_MARKER,
   STATS_END_MARKER,
   STATS_START_MARKER,
   TOP_END_MARKER,
@@ -328,13 +331,27 @@ describe('markdown export', () => {
   });
 
   it('updates the README stats and top list, and is stable when run twice', () => {
-    const readme = `# Title\n\n${STATS_START_MARKER}\n${STATS_END_MARKER}\n\n${TOP_START_MARKER}\n${TOP_END_MARKER}\n\nFooter\n`;
+    const readme = `# Title\n\n${STATS_START_MARKER}\n${STATS_END_MARKER}\n\n${TOP_START_MARKER}\n${TOP_END_MARKER}\n\n${RISING_START_MARKER}\n${RISING_END_MARKER}\n\nFooter\n`;
     const once = updateReadme(readme, snapshot);
     expect(once).toContain(`as of **${today}**`);
     expect(once).toContain('| 100 |');
     expect(once).not.toContain('| 101 |');
     expect(once.endsWith('Footer\n')).toBe(true);
     expect(updateReadme(once, snapshot)).toBe(once);
+  });
+
+  it('renders the latest weekly gainers for the README', () => {
+    const first = snapshot.repositories[0]!;
+    const baseline = createHistoryEntry(shiftDate(isoWeekOf(today).start, -1), [
+      { id: first.id, stars: first.stars - 500 },
+    ]);
+    const withWeek = buildSnapshot({ raw, taxonomy, collections, history: [baseline] }).snapshot;
+    const rising = renderRising(withWeek);
+    expect(rising).toContain(`| 1 | [${first.name}](https://github.com/${first.name}) | +500 |`);
+    expect(rising).toContain('| # | Repository | Gained | Stars |');
+    expect(renderRising(snapshot)).toBe(
+      'The first weekly report appears once two weeks of data exist.',
+    );
   });
 
   it('writes one list per domain plus an index', () => {

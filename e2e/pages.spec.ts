@@ -97,6 +97,59 @@ test('pages carry social preview tags and link the feed and sitemap', async ({ p
   expect((await request.get('/sitemap-index.xml')).ok()).toBe(true);
 });
 
+test('titles and descriptions say what the page ranks', async ({ page, request }) => {
+  await page.goto('/repo/kubernetes/kubernetes/');
+  await expect(page).toHaveTitle(
+    /^kubernetes\/kubernetes star history, rank and similar repositories · /,
+  );
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    'content',
+    /^kubernetes\/kubernetes has [\d,]+ GitHub stars \(rank #[\d,]+ of [\d,]+\)\./,
+  );
+  await page.goto('/languages/go/');
+  await expect(page).toHaveTitle(/^Top Go repositories on GitHub by stars · /);
+  expect(await (await request.get('/sitemap-0.xml')).text()).toContain('<lastmod>');
+});
+
+test('every page links to the source repository', async ({ page }) => {
+  const repository = /^https:\/\/github\.com\/[^/]+\/[^/]+$/;
+  await page.goto('/about/');
+  await expect(page.locator('.topbar a.star-link')).toHaveAttribute('href', repository);
+  await expect(
+    page.locator('.footer').getByRole('link', { name: 'Source on GitHub' }),
+  ).toHaveAttribute('href', repository);
+});
+
+test('the Star link never crowds the header', async ({ page }) => {
+  await page.goto('/about/');
+  // Two phone widths, two tablet widths where the navigation shares the brand's row, and desktop.
+  for (const width of [375, 390, 820, 860, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    const header = await page.evaluate(() => {
+      const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+      const [brand, lastNavItem, actions] = [
+        box('.brand'),
+        box('.nav > :last-child'),
+        box('.topbar-actions'),
+      ];
+      return {
+        actionsBesideBrand: actions.top < brand.bottom,
+        navOnBrandRow: lastNavItem.top < brand.bottom,
+        gap: actions.left - lastNavItem.right,
+      };
+    });
+    expect
+      .soft(header.actionsBesideBrand, `actions wrapped below the brand at ${width}px`)
+      .toBe(true);
+    if (header.navOnBrandRow) {
+      expect
+        .soft(header.gap, `actions cover the navigation at ${width}px`)
+        .toBeGreaterThanOrEqual(0);
+    }
+  }
+  await expect(page.locator('.topbar a.star-link')).toBeVisible();
+});
+
 test('the theme toggle switches and is remembered', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/');

@@ -698,6 +698,14 @@ input::placeholder {
   color: var(--accent);
 }
 
+/* Below this width the header has no room for the Star link. The footer still links to the
+   repository on every page. */
+@media (max-width: 960px) {
+  .star-link {
+    display: none;
+  }
+}
+
 @media (max-width: 760px) {
   .palette-button {
     padding-inline: 8px;

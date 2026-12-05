@@ -2,9 +2,11 @@ name: Refresh README lists
 
 # Once a week, regenerates the README top list and lists/*.md and commits them to main.
 # The site is the live view; these Markdown lists are a convenience for reading on GitHub.
+# Tuesday, not Monday: the week that just ended becomes final in Monday's publish, and scheduled
+# runs can start hours late.
 on:
   schedule:
-    - cron: '47 6 * * 1'
+    - cron: '47 6 * * 2'
   workflow_dispatch:
 
 permissions:
@@ -27,13 +29,9 @@ jobs:
 
       - run: npm ci
 
-      - name: Fetch repositories from GitHub
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm run pipeline -- fetch
-
-      # History is the publish workflow's job; this run only needs the current ranking.
-      - run: npm run pipeline -- build --no-history
+      # The deployed site's snapshot already holds the ranking and the weekly reports.
+      - name: Download the published snapshot
+        run: npm run pipeline -- pull --url "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/"
 
       - run: npm run pipeline -- readme
 
