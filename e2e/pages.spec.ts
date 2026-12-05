@@ -97,6 +97,20 @@ test('pages carry social preview tags and link the feed and sitemap', async ({ p
   expect((await request.get('/sitemap-index.xml')).ok()).toBe(true);
 });
 
+test('titles and descriptions say what the page ranks', async ({ page, request }) => {
+  await page.goto('/repo/kubernetes/kubernetes/');
+  await expect(page).toHaveTitle(
+    /^kubernetes\/kubernetes star history, rank and similar repositories · /,
+  );
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    'content',
+    /^kubernetes\/kubernetes has [\d,]+ GitHub stars \(rank #[\d,]+ of [\d,]+\)\./,
+  );
+  await page.goto('/languages/go/');
+  await expect(page).toHaveTitle(/^Top Go repositories on GitHub by stars · /);
+  expect(await (await request.get('/sitemap-0.xml')).text()).toContain('<lastmod>');
+});
+
 test('every page links to the source repository', async ({ page }) => {
   const repository = /^https:\/\/github\.com\/[^/]+\/[^/]+$/;
   await page.goto('/about/');

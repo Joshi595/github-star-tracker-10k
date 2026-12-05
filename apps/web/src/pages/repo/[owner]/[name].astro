@@ -55,7 +55,10 @@ const deltas = [
 ];
 ---
 
-<Base title={repo.name} description={repo.description ?? `${repo.name} on GitHub: ${formatNumber(repo.stars)} stars.`}>
+<Base
+  title={`${repo.name} star history, rank and similar repositories`}
+  description={`${repo.name} has ${formatNumber(repo.stars)} GitHub stars (rank #${formatNumber(repo.rank)} of ${formatNumber(snapshot.repository_count)}).${repo.description ? ` ${repo.description}` : ''}`}
+>
   <article class="repo-page">
     <header class="repo-head">
       <img src={repo.avatar_url ?? `https://github.com/${repo.owner}.png?size=128`} alt="" width="64" height="64" />

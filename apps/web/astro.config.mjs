@@ -9,7 +9,11 @@ export default defineConfig({
   integrations: [
     preact(),
     // Compare and lists are per-visitor tools with nothing for a search engine to index.
-    sitemap({ filter: (page) => !/\/(compare|lists|stars)\/$/.test(page) }),
+    // Every page is rebuilt from the day's data, so the build time is each page's last change.
+    sitemap({
+      filter: (page) => !/\/(compare|lists|stars)\/$/.test(page),
+      lastmod: new Date(),
+    }),
   ],
   build: { format: 'directory' },
 });
