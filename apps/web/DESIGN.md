@@ -3,29 +3,64 @@ version: alpha
 name: GitHub Star Tracker 10K
 description: A dark-first market board for GitHub's 10,000-star club, for developers skimming for what is worth a look; it should feel exact and quick, like a well-kept leaderboard.
 colors:
-  surface: "#0d1014"
-  surface-raised: "#14181e"
-  text: "#e7eaf0"
-  text-muted: "#a6aebb"
-  action: "#8e9bff"
-  accent: "#e3b341"
-  focus: "#8e9bff"
-  success: "#4cc38a"
-  danger: "#f47067"
+  surface: '#0d1014'
+  surface-raised: '#14181e'
+  text: '#e7eaf0'
+  text-muted: '#a6aebb'
+  action: '#8e9bff'
+  accent: '#e3b341'
+  focus: '#8e9bff'
+  success: '#4cc38a'
+  danger: '#f47067'
 typography:
+  display-home:
+    fontFamily: Inter Variable
+    fontSize: 34px
+    fontWeight: 520
+    lineHeight: 1.2
+  display-home-phone:
+    fontFamily: Inter Variable
+    fontSize: 26px
+    fontWeight: 520
+    lineHeight: 1.2
   display:
     fontFamily: Inter Variable
     fontSize: 28px
     fontWeight: 650
     lineHeight: 1.2
+  display-phone:
+    fontFamily: Inter Variable
+    fontSize: 23px
+    fontWeight: 650
+    lineHeight: 1.2
+  editable-title:
+    fontFamily: Inter Variable
+    fontSize: 20px
+    fontWeight: 620
+    lineHeight: 1.3
   title:
     fontFamily: Inter Variable
     fontSize: 17px
     fontWeight: 620
     lineHeight: 1.3
+  figure:
+    fontFamily: JetBrains Mono Variable
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 1.4
+  lede:
+    fontFamily: Inter Variable
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 1.5
   body:
     fontFamily: Inter Variable
     fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.5
+  secondary:
+    fontFamily: Inter Variable
+    fontSize: 13px
     fontWeight: 400
     lineHeight: 1.5
   label:
@@ -38,11 +73,27 @@ typography:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 1.4
+  caption:
+    fontFamily: Inter Variable
+    fontSize: 11px
+    fontWeight: 500
+    lineHeight: 1.4
+  unit:
+    fontFamily: JetBrains Mono Variable
+    fontSize: 10px
+    fontWeight: 400
+    lineHeight: 1.4
 spacing:
   base: 4px
 rounded:
+  hairline: 1px
+  inset: 4px
   control: 6px
+  avatar-s: 7px
+  avatar-m: 9px
   container: 10px
+  container-l: 14px
+  pill: 999px
 ---
 
 ## Overview
@@ -58,10 +109,10 @@ References (from `PRODUCT.md`): GitHub Trending fixed the row anatomy; the gaine
 Tokens live in `src/styles/tokens.css`. Dark is the base; light applies by system preference or the theme toggle. The YAML above lists the dark values.
 
 - `--bg` / `--surface` / `--surface-2`: page, raised panels and rows, inset controls. Neutrals carry a faint blue cast from GitHub's dark theme so the site sits next to it without a seam.
-- `--text`, `--text-2`, `--text-3`: primary, secondary and tertiary text; all pass 4.5:1 on `--bg` and `--surface`.
+- `--text`, `--text-2`, `--text-3`: primary, secondary and tertiary text; all pass 4.5:1 on every surface, `--surface-2` included. Tertiary is `#7f8898` dark and `#636c78` light.
 - `--accent` (indigo): links, focus rings, the primary button, the selected state. Kept because links are blue-violet everywhere developers read; changing them would cost recognition for no gain.
 - `--star` (gold): the subject's own colour. Used only for star icons, the brand mark and the favicon. Never for text on light surfaces (it fails contrast there).
-- `--up` / `--down`: signed deltas. Always paired with a sign (`+`/`−`) so colour is never the only cue. The ranked figure on Rising lists (`.meta-highlight`) uses `--up` too, so a gain looks the same everywhere.
+- `--up` / `--down`: signed deltas (light `--up` is `#136f40`, dark enough for 4.5:1 on its own 12% tint). Always paired with a sign (`+`/`−`) so colour is never the only cue. The ranked figure on Rising lists (`.meta-highlight`) uses `--up` too, so a gain looks the same everywhere.
 - `--series-1..4`: chart lines, validated for colour-blind separation.
 
 ## Typography
@@ -117,7 +168,7 @@ Three levels only: flat page; raised `--surface` panels and rows with a 1 px bor
 
 ## Shapes
 
-Controls 6 px, containers 10 px, large surfaces 14 px. Pills (999 px) only for topics, chips and badges, which are tokens of data.
+Inset elements (code, kbd, segmented buttons) 4 px, controls 6 px, containers 10 px, large surfaces and the 64 px repository avatar 14 px. Avatars round at about a quarter of their size (7 px at 28, 9 px at 40). Pills (999 px) only for topics, chips and badges, which are tokens of data. The 1 px radius only softens the 2 px chart legend stroke.
 
 ## Motion & Micro-interaction
 
@@ -145,3 +196,6 @@ Rows (`RepoRow`), stat tiles (`.stat`), chips, badges, segmented controls, butto
 - Do use a full border or a tint for notices; no single coloured bar down one side of a box.
 - Don't use gold (`--star`) for text or anything but stars and the brand mark.
 - Don't set prose or labels in the mono face.
+- Do underline links inside running text (paragraphs, the footer); colour alone does not set them apart.
+- Do let a button's visible text be its accessible name; an `aria-label` must contain the words on screen.
+- Do keep `e2e/accessibility.spec.ts` green: axe, in both themes, with no serious or critical violations.

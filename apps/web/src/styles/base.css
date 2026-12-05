@@ -87,6 +87,20 @@ a:hover {
   text-underline-offset: 3px;
 }
 
+/* Inside running text, colour alone does not set a link apart from its sentence. */
+p a:not([class]),
+.footer a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+p a:not([class]):hover,
+.footer a:hover {
+  text-decoration-color: currentColor;
+}
+
 button,
 input,
 select,
@@ -123,7 +137,7 @@ code {
 kbd {
   padding: 1px 6px;
   border: 1px solid var(--border-strong);
-  border-radius: 5px;
+  border-radius: 4px;
   color: var(--text-3);
   font-size: 11px;
   white-space: nowrap;
@@ -768,9 +782,18 @@ input::placeholder {
     justify-content: center;
   }
 
-  .star-link span,
-  .palette-button span {
+  .star-link span {
     display: none;
+  }
+
+  /* Hidden from sight only: this label is the button's accessible name. */
+  .palette-button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .topbar-actions {
