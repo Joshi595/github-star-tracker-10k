@@ -2,9 +2,11 @@ name: Refresh README lists
 
 # Once a week, regenerates the README top list and lists/*.md and commits them to main.
 # The site is the live view; these Markdown lists are a convenience for reading on GitHub.
+# Tuesday, not Monday: the week that just ended becomes final in Monday's publish, and scheduled
+# runs can start hours late.
 on:
   schedule:
-    - cron: '47 6 * * 1'
+    - cron: '47 6 * * 2'
   workflow_dispatch:
 
 permissions:
