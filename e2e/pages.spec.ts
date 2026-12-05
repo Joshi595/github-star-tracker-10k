@@ -97,6 +97,15 @@ test('pages carry social preview tags and link the feed and sitemap', async ({ p
   expect((await request.get('/sitemap-index.xml')).ok()).toBe(true);
 });
 
+test('every page links to the source repository', async ({ page }) => {
+  const repository = /^https:\/\/github\.com\/[^/]+\/[^/]+$/;
+  await page.goto('/about/');
+  await expect(page.locator('.topbar a.star-link')).toHaveAttribute('href', repository);
+  await expect(
+    page.locator('.footer').getByRole('link', { name: 'Source on GitHub' }),
+  ).toHaveAttribute('href', repository);
+});
+
 test('the theme toggle switches and is remembered', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/');

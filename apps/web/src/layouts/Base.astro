@@ -5,6 +5,7 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/components.css';
 import { CommandPalette } from '../components/palette/CommandPalette';
+import { StarIcon } from '../components/ui/icons';
 import { getSnapshot } from '../lib/data';
 import { formatDate, formatNumber } from '../lib/format';
 import { href } from '../lib/paths';
@@ -16,6 +17,8 @@ interface Props {
 }
 
 const snapshot = getSnapshot();
+// GitHub Actions sets GITHUB_REPOSITORY, so a fork's deployment links to itself.
+const repoUrl = `https://github.com/${process.env.GITHUB_REPOSITORY ?? 'Joshi595/github-star-tracker-10k'}`;
 const { title, description = `Explore the ${formatNumber(snapshot.repository_count)} public GitHub repositories with ${formatNumber(snapshot.minimum_stars)}+ stars: search, filter, track what is rising, compare, and save shortlists.` } =
   Astro.props;
 
@@ -88,6 +91,16 @@ const isCurrent = (target: string) => (target === href('/') ? path === target : 
           </details>
         </nav>
         <div class="topbar-actions">
+          <a
+            class="icon-button is-labelled star-link"
+            href={repoUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Star this project on GitHub"
+          >
+            <StarIcon />
+            <span>Star</span>
+          </a>
           <button type="button" class="palette-button" data-palette-open aria-label="Quick search">
             <span>Search</span>
             <kbd>Ctrl K</kbd>
@@ -115,6 +128,7 @@ const isCurrent = (target: string) => (target === href('/') ? path === target : 
           {formatNumber(snapshot.repository_count)} repositories · data from {formatDate(snapshot.generated_at)}
         </span>
         <span>Stars are a snapshot, not a verdict. <a href={href('/about/')}>About the data</a> · Also by the author: <a href="https://github.com/Joshi595/JobGambit">JobGambit</a></span>
+        <span><a href={repoUrl} target="_blank" rel="noreferrer">Source on GitHub</a></span>
       </div>
     </footer>
 

@@ -707,6 +707,16 @@ input::placeholder {
     display: none;
   }
 
+  /* The star keeps its accessible name; only the visible label goes. */
+  .icon-button.star-link {
+    width: 32px;
+    padding: 0;
+  }
+
+  .star-link span {
+    display: none;
+  }
+
   /* Keep the primary navigation on its own line below the brand and actions. */
   .topbar-inner {
     flex-wrap: wrap;
