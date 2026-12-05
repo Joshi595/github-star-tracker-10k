@@ -11,7 +11,6 @@ const other = snapshot.domains.find((domain) => domain.id === 'other');
 <Base title="About the data" description="Where the data comes from, how often it is refreshed, and how domains, momentum and similarity are worked out.">
   <article class="prose">
     <header class="page-head">
-      <p class="eyebrow">Method</p>
       <h1>About the data</h1>
       <p class="lede">
         {`This site lists every public GitHub repository with at least ${formatNumber(snapshot.minimum_stars)} stars: ${formatNumber(snapshot.repository_count)} of them as of ${formatDate(snapshot.generated_at)}.`}

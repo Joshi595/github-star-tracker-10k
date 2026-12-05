@@ -41,10 +41,10 @@ export const BookmarkIcon = ({ filled = false }: { filled?: boolean }) => (
   </Icon>
 );
 
+/** Two arrows trading places: "put side by side". */
 export const CompareIcon = () => (
   <Icon>
-    <rect x="2" y="3" width="4.5" height="10" rx="1" />
-    <rect x="9.5" y="3" width="4.5" height="10" rx="1" />
+    <path d="M2.5 5.5h10M10 3l2.5 2.5L10 8M13.5 10.5h-10M6 8l-2.5 2.5L6 13" />
   </Icon>
 );
 
