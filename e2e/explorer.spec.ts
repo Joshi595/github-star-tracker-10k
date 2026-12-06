@@ -117,6 +117,19 @@ test('the detail drawer opens from a row and offers the understand-this-repo lin
   await expect(drawer).toHaveCount(0);
 });
 
+test('Escape still closes the drawer after opening a similar repository', async ({ page }) => {
+  await openExplorer(page);
+  await search(page).fill('kubernetes');
+  await names(page).first().click();
+
+  // The clicked button unmounts as the panel switches repository, so focus could fall to <body>.
+  const drawer = page.locator('.drawer');
+  await drawer.locator('.similar button').first().click();
+  await expect(drawer).not.toHaveAttribute('aria-label', 'kubernetes/kubernetes details');
+  await page.keyboard.press('Escape');
+  await expect(drawer).toHaveCount(0);
+});
+
 test('keyboard: "/" focuses search, j and k step through results', async ({ page }) => {
   await openExplorer(page);
   await page.locator('body').press('/');
@@ -194,6 +207,43 @@ test('compare: pick repositories, follow the tray, see the table and the chart',
   await expect(chart.locator('.chart-tooltip')).toBeVisible();
   await page.keyboard.press('ArrowLeft');
   await expect(chart.locator('.chart-tooltip p')).toHaveCount(3);
+});
+
+test('the compare tray drops repositories that have left the catalog', async ({
+  page,
+  request,
+}) => {
+  const index = (await (await request.get('/data/index.json')).json()) as {
+    rows: [number, ...unknown[]][];
+  };
+  const stored = [index.rows[0]?.[0], index.rows[1]?.[0], 999_999_998];
+  await page.addInitScript(
+    (value) => localStorage.setItem('agr:compare:v1', value),
+    JSON.stringify(stored),
+  );
+
+  await openExplorer(page);
+  const tray = page.locator('.tray');
+  await expect(tray).toContainText('Compare 2/4');
+  await expect(tray.getByRole('link', { name: 'Compare' })).toBeVisible();
+});
+
+test('closing the palette returns focus to its opener, even after a second Ctrl+K', async ({
+  page,
+}) => {
+  await page.goto('/rising/');
+  const opener = page.locator('.palette-button');
+  const palette = page.getByRole('dialog', { name: 'Quick search' });
+  await opener.focus();
+  await expect(async () => {
+    await page.keyboard.press('Control+k');
+    await expect(palette).toBeVisible({ timeout: 500 });
+  }).toPass();
+
+  await page.keyboard.press('Control+k');
+  await page.keyboard.press('Escape');
+  await expect(palette).toHaveCount(0);
+  await expect(opener).toBeFocused();
 });
 
 test('the command palette jumps to a repository', async ({ page }) => {

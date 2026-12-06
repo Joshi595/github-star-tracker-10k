@@ -92,7 +92,9 @@ test('pages carry social preview tags and link the feed and sitemap', async ({ p
   );
 
   expect((await request.get('/og.png')).headers()['content-type']).toContain('image/png');
-  expect(await (await request.get('/weekly/feed.xml')).text()).toContain('<rss version="2.0">');
+  const feed = await (await request.get('/weekly/feed.xml')).text();
+  expect(feed).toContain('<rss version="2.0"');
+  expect(feed).toContain('rel="self"');
   expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap:');
   expect((await request.get('/sitemap-index.xml')).ok()).toBe(true);
 });

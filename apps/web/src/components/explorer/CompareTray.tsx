@@ -1,3 +1,4 @@
+import { useEffect } from 'preact/hooks';
 import type { ExplorerData } from '../../lib/client-data';
 import { comparePath } from '../../lib/paths';
 import { MAX_COMPARE, useCompare } from '../../lib/storage';
@@ -6,6 +7,14 @@ import { CloseIcon } from '../ui/icons';
 /** A bar that appears once repositories are queued for comparison. */
 export function CompareTray({ data }: { data: ExplorerData | null }) {
   const [ids, setIds] = useCompare();
+
+  // A repository that has left the catalog since it was queued can be neither shown nor removed.
+  useEffect(() => {
+    if (!data) return;
+    const known = ids.filter((id) => data.byId.has(id));
+    if (known.length !== ids.length) setIds(known);
+  }, [data, ids]);
+
   if (ids.length === 0) return null;
 
   const repos = ids.flatMap((id) => data?.byId.get(id) ?? []);

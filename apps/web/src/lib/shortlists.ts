@@ -105,6 +105,19 @@ export function decodeShare(value: string): Pick<Shortlist, 'name' | 'repoIds'> 
   return { name: name || 'Shared list', repoIds: [...new Set(repoIds)] };
 }
 
+/**
+ * The shared list in a query string: `undefined` without `?s=`, `null` when it cannot be read.
+ * `decodeShare` does the decoding, so the raw value is tried first. The decoded one covers
+ * links that were re-encoded on the way (`~` as `%7E`).
+ */
+export function shareFromSearch(
+  search: string,
+): Pick<Shortlist, 'name' | 'repoIds'> | null | undefined {
+  const raw = /[?&]s=([^&]*)/.exec(search)?.[1];
+  if (raw === undefined) return undefined;
+  return decodeShare(raw) ?? decodeShare(new URLSearchParams(search).get('s') ?? '');
+}
+
 export interface MarkdownRepo {
   name: string;
   url: string;

@@ -59,6 +59,7 @@ export function Explorer(props: Props) {
   const [openId, setOpenId] = useState<number | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
   const searchInput = useRef<HTMLInputElement>(null);
+  const filtersToggle = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLOListElement>(null);
   const urlTimer = useRef<ReturnType<typeof setTimeout>>();
 
@@ -199,6 +200,19 @@ export function Explorer(props: Props) {
     return () => window.removeEventListener('keydown', onKey);
   }, [openId]);
 
+  // On a phone the filters are a slide-over panel: Escape closes it and returns to its button.
+  useEffect(() => {
+    if (!panelOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      setPanelOpen(false);
+      filtersToggle.current?.focus();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [panelOpen]);
+
   return (
     <div class="explorer">
       {panelOpen && <div class="filters-backdrop" onClick={() => setPanelOpen(false)} />}
@@ -261,6 +275,7 @@ export function Explorer(props: Props) {
           </p>
           <div class="toolbar-controls">
             <button
+              ref={filtersToggle}
               type="button"
               class="button filters-toggle"
               aria-expanded={panelOpen}

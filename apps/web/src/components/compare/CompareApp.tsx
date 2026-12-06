@@ -1,6 +1,6 @@
 import type { RepoDetail, ResolvedGuideDecision } from '@agr/schema';
 import type { ComponentChildren } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { loadDetail, loadExplorerData, type ExplorerData } from '../../lib/client-data';
 import { DEFAULT_FILTERS, filterRepos, type ExplorerRepo } from '../../lib/filter';
 import {
@@ -46,6 +46,7 @@ export function CompareApp({ guides }: { guides: Guide[] }) {
   const [data, setData] = useState<ExplorerData | null>(null);
   const [failed, setFailed] = useState(false);
   const [stored, setStored] = useCompare();
+  const addInput = useRef<HTMLInputElement>(null);
   const [ids, setIds] = useState<number[] | null>(null);
   const [details, setDetails] = useState<Partial<Record<number, RepoDetail | null>>>({});
   const [query, setQuery] = useState('');
@@ -70,7 +71,10 @@ export function CompareApp({ guides }: { guides: Guide[] }) {
       ),
     );
     setMissing(names.length - fromUrl.length);
-    setIds(params.has('r') ? fromUrl : stored.slice(0, MAX_COMPARE));
+    // Stored ids can name repositories that have since left the catalog.
+    const known = stored.filter((id) => data.byId.has(id));
+    if (known.length !== stored.length) setStored(known);
+    setIds(params.has('r') ? fromUrl : known);
   }, [data, stored, ids, guides]);
 
   const repos = (ids ?? []).flatMap((id) => data?.byId.get(id) ?? []);
@@ -258,6 +262,7 @@ export function CompareApp({ guides }: { guides: Guide[] }) {
         <div class="compare-add">
           <label class="search">
             <input
+              ref={addInput}
               type="search"
               value={query}
               placeholder={
@@ -277,6 +282,8 @@ export function CompareApp({ guides }: { guides: Guide[] }) {
                     onClick={() => {
                       change([...ids, repo.id]);
                       setQuery('');
+                      // The clicked suggestion unmounts; keep focus where the next search starts.
+                      addInput.current?.focus();
                     }}
                   >
                     <span>{repo.name}</span>
@@ -288,6 +295,11 @@ export function CompareApp({ guides }: { guides: Guide[] }) {
                 </li>
               ))}
             </ul>
+          )}
+          {query.trim() && suggestions.length === 0 && (
+            <p class="hint" role="status">
+              No repositories match.
+            </p>
           )}
         </div>
       )}
