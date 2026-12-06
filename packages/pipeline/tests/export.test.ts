@@ -313,6 +313,7 @@ describe('markdown export', () => {
   it('escapes table cells', () => {
     expect(escapeCell('a | b\nc')).toBe('a \\| b c');
     expect(escapeCell(null)).toBe('');
+    expect(escapeCell('a <b> c')).toBe('a &lt;b> c');
   });
 
   it('renders a table row per repository', () => {

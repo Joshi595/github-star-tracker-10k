@@ -77,6 +77,22 @@ describe('fetchAllRepositories', () => {
     expect(snapshot.repositories[0]).not.toHaveProperty('forks_url');
   });
 
+  it('refuses a fetch that comes back short of what GitHub counted', async () => {
+    const search = new FakeSearch(
+      Array.from({ length: 2_600 }, (_, index) => rawRepo(index + 1, 10_000 + index * 3)),
+    );
+    const original = search.searchRepositories.bind(search);
+    // A page that comes back empty, as GitHub search sometimes returns under load.
+    search.searchRepositories = async (query, page, perPage) => {
+      const response = await original(query, page, perPage);
+      return page === 2 && perPage === 100 ? { ...response, items: [] } : response;
+    };
+
+    await expect(fetchAllRepositories(search, { minimumStars: 10_000 })).rejects.toThrow(
+      /incomplete list/,
+    );
+  });
+
   it('handles an empty result', async () => {
     const snapshot = await fetchAllRepositories(new FakeSearch([]), { minimumStars: 10_000 });
     expect(snapshot.repositories).toEqual([]);

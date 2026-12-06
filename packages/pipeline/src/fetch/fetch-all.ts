@@ -3,6 +3,8 @@ import type { SearchResponse } from '../github/client';
 import { rangeQuery, splitRanges } from './star-ranges';
 
 const PER_PAGE = 100;
+/** A fetch holding less than this share of what GitHub counted is treated as broken. */
+const MIN_COMPLETENESS = 0.99;
 
 /** The part of the GitHub client the fetch needs; lets tests supply a fake. */
 export interface RepositorySearch {
@@ -72,6 +74,13 @@ export async function fetchAllRepositories(
         if (repo.stargazers_count >= minimumStars) byId.set(repo.id, repo);
       }
     }
+  }
+
+  if (byId.size < top.total_count * MIN_COMPLETENESS) {
+    throw new Error(
+      `Fetched ${format(byId.size)} of the ${format(top.total_count)} repositories GitHub counted. ` +
+        'Refusing to continue with an incomplete list.',
+    );
   }
 
   const repositories = [...byId.values()].sort(byStarsDescending);

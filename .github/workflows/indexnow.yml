@@ -20,6 +20,8 @@ jobs:
         run: |
           host="${GITHUB_REPOSITORY_OWNER,,}.github.io"
           site="https://$host/${GITHUB_REPOSITORY#*/}"
+          # IndexNow verifies the site by fetching this file; without it every submission is refused.
+          [ "$(curl -fsS "$site/$KEY.txt")" = "$KEY" ] || { echo "Key file is not reachable at $site/$KEY.txt" >&2; exit 1; }
           # ponytail: one sitemap file, one POST. IndexNow caps a POST at 10,000 URLs;
           # chunk the list when the site passes that many pages.
           curl -fsS "$site/sitemap-0.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//' > urls.txt

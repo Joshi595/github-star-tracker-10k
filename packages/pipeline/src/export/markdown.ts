@@ -18,7 +18,8 @@ function formatNumber(value: number): string {
 
 /** Makes a value safe inside a Markdown table cell. */
 export function escapeCell(value: string | null): string {
-  return (value ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
+  // `<` keeps a description's HTML (an <img>, a <details>) from rendering on GitHub.
+  return (value ?? '').replace(/\|/g, '\\|').replace(/</g, '&lt;').replace(/\s+/g, ' ').trim();
 }
 
 function truncate(value: string, limit: number): string {
