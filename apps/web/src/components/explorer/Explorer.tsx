@@ -61,7 +61,7 @@ export function Explorer(props: Props) {
   const searchInput = useRef<HTMLInputElement>(null);
   const filtersToggle = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLOListElement>(null);
-  const urlTimer = useRef<ReturnType<typeof setTimeout>>();
+  const urlTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const load = () => {
     setLoadError(false);

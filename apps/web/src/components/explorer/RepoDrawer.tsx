@@ -42,7 +42,7 @@ function Delta({ label, value }: { label: string; value: number | null }) {
 export function RepoDrawer({ repo, data, onClose, onOpenRepo, onTopic }: Props) {
   const [detail, setDetail] = useState<RepoDetail | null>(null);
   const [failed, setFailed] = useState(false);
-  const panel = useRef<HTMLElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const domainLabels = new Map(data.index.domains.map((domain) => [domain.id, domain.label]));
 
   // Move focus into the panel when it opens and hand it back when it closes. Declared first so
@@ -86,7 +86,7 @@ export function RepoDrawer({ repo, data, onClose, onOpenRepo, onTopic }: Props) 
   return (
     <div class="drawer-layer">
       <div class="drawer-backdrop" onClick={onClose} />
-      <aside
+      <div
         class="drawer"
         role="dialog"
         aria-modal="true"
@@ -250,7 +250,7 @@ export function RepoDrawer({ repo, data, onClose, onOpenRepo, onTopic }: Props) 
             </ul>
           </section>
         </div>
-      </aside>
+      </div>
     </div>
   );
 }
