@@ -31,7 +31,7 @@ npm install
 | `npm run data:pull -- --url <site>`  | Download the snapshot a deployed site is serving.                                                             |
 | `npm run dev`                        | Start the site at http://localhost:4321.                                                                      |
 | `npm test`                           | Run the unit tests.                                                                                           |
-| `npm run lint` / `npm run typecheck` | Static checks. Both must pass in CI.                                                                          |
+| `npm run lint` / `npm run typecheck` | Static checks. CI also runs `format:check`, the build, the end-to-end tests and a project-path link check.    |
 | `npm run build`                      | Build the static site into `apps/web/dist`.                                                                   |
 | `npm run pipeline -- help`           | List every pipeline command and option.                                                                       |
 

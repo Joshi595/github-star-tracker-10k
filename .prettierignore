@@ -7,6 +7,8 @@ venv_github
 fixtures
 package-lock.json
 *.astro
+# Written by the Impeccable design hook on a developer's machine
+.impeccable
 
 # Hand-formatted editorial data: one line per group reads better than one per item
 content/taxonomy.json

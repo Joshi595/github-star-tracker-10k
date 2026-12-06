@@ -22,9 +22,10 @@
     "data:pull": "tsx packages/pipeline/src/cli.ts pull",
     "test": "vitest run",
     "e2e": "playwright test",
-    "typecheck": "tsc -p packages/schema && tsc -p packages/pipeline && npm run check -w @agr/web",
+    "typecheck": "tsc -p packages/schema && tsc -p packages/pipeline && npm run check -w @agr/web && tsc -p .",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
