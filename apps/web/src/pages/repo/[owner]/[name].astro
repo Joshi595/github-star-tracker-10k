@@ -1,13 +1,13 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import type { Repo } from '@agr/schema';
+import { INDEX_TOPIC_MIN_COUNT, type Repo } from '@agr/schema';
 import { HealthFacts } from '../../../components/repo/HealthFacts';
 import RepoList from '../../../components/repo/RepoList.astro';
 import { RepoTools } from '../../../components/repo/RepoTools';
 import { CompareButton, SaveButton } from '../../../components/shortlist/SaveButton';
 import { TrendChart } from '../../../components/ui/TrendChart';
 import Base from '../../../layouts/Base.astro';
-import { getSnapshot, repoById, snapshotNow, TOPIC_PAGE_MIN, topicPageKeys } from '../../../lib/data';
+import { getSnapshot, repoById, snapshotNow, TOPIC_PAGE_MIN, topicCount, topicPageKeys } from '../../../lib/data';
 import {
   activityLabel,
   formatAge,
@@ -16,6 +16,7 @@ import {
   formatNumber,
   formatSigned,
   languageColor,
+  truncateText,
 } from '../../../lib/format';
 import { collectionPath, explorePath, href, languagePath, topicPath } from '../../../lib/paths';
 
@@ -28,6 +29,9 @@ export const getStaticPaths = (() =>
 interface Props {
   repo: Repo;
 }
+
+/** Search engines show about this many characters of a description. */
+const META_DESCRIPTION_LIMIT = 155;
 
 const { repo } = Astro.props;
 const snapshot = getSnapshot();
@@ -57,7 +61,10 @@ const deltas = [
 
 <Base
   title={`${repo.name} star history, rank and similar repositories`}
-  description={`${repo.name} has ${formatNumber(repo.stars)} GitHub stars (rank #${formatNumber(repo.rank)} of ${formatNumber(snapshot.repository_count)}).${repo.description ? ` ${repo.description}` : ''}`}
+  description={truncateText(
+    `${repo.name} has ${formatNumber(repo.stars)} GitHub stars (rank #${formatNumber(repo.rank)} of ${formatNumber(snapshot.repository_count)}).${repo.description ? ` ${repo.description}` : ''}`,
+    META_DESCRIPTION_LIMIT,
+  )}
 >
   <article class="repo-page">
     <header class="repo-head">
@@ -204,15 +211,20 @@ const deltas = [
             <section>
               <h2>Topics</h2>
               <div class="row-topics">
-                {repo.topics.map((topic) => (
-                  <a
-                    class="topic"
-                    href={topicPages.has(topic) ? topicPath(topic) : explorePath({ q: topic })}
-                    title={topicPages.has(topic) ? undefined : `Fewer than ${TOPIC_PAGE_MIN} repositories use this topic`}
-                  >
-                    {topic}
-                  </a>
-                ))}
+                {repo.topics.map((topic) =>
+                  // The explorer's index leaves out topics this rare, so a search would find nothing.
+                  topicCount(topic) < INDEX_TOPIC_MIN_COUNT ? (
+                    <span class="topic">{topic}</span>
+                  ) : (
+                    <a
+                      class="topic"
+                      href={topicPages.has(topic) ? topicPath(topic) : explorePath({ q: topic })}
+                      title={topicPages.has(topic) ? undefined : `Fewer than ${TOPIC_PAGE_MIN} repositories use this topic`}
+                    >
+                      {topic}
+                    </a>
+                  ),
+                )}
               </div>
             </section>
           )

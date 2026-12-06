@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { formatAge, formatCompact, formatDuration, formatSigned } from '../src/lib/format';
+import {
+  formatAge,
+  formatCompact,
+  formatDuration,
+  formatSigned,
+  truncateText,
+} from '../src/lib/format';
 import { languageSlug } from '../src/lib/paths';
 import {
   createList,
@@ -11,6 +17,7 @@ import {
   isSaved,
   renameList,
   sanitizeLists,
+  shareFromSearch,
   toggleRepo,
   toMarkdown,
 } from '../src/lib/shortlists';
@@ -65,6 +72,16 @@ describe('shortlists', () => {
     expect(decodeShare('name~1.<script>.2')).toEqual({ name: 'name', repoIds: [1, 2] });
   });
 
+  it('reads a shared list from the page URL', () => {
+    // A name with "%" used to fail: the query string was decoded once by URLSearchParams
+    // and again by decodeShare.
+    const list = { name: '100% free', repoIds: [7] };
+    expect(shareFromSearch(`?s=${encodeShare(list)}`)).toEqual(list);
+    expect(shareFromSearch('?s=name%7E1.2')).toEqual({ name: 'name', repoIds: [1, 2] });
+    expect(shareFromSearch('?x=1')).toBeUndefined();
+    expect(shareFromSearch('?s=broken')).toBeNull();
+  });
+
   it('exports Markdown', () => {
     const markdown = toMarkdown('Picks', [
       { name: 'a/b', url: 'https://github.com/a/b', description: 'Does\n things', stars: 12_345 },
@@ -94,6 +111,14 @@ describe('formatting', () => {
     expect(formatSigned(1_250)).toBe('+1.3K');
     expect(formatSigned(-40)).toBe('-40');
     expect(formatSigned(0)).toBe('0');
+  });
+
+  it('truncates text without splitting an emoji', () => {
+    expect(truncateText('short', 10)).toBe('short');
+    expect(truncateText('exactly ten', 11)).toBe('exactly ten');
+    expect(truncateText('one two three', 9)).toBe('one two…');
+    // Each emoji is two UTF-16 code units; slicing code units would leave half of one.
+    expect(truncateText('😀😀😀😀', 3)).toBe('😀😀…');
   });
 
   it('makes URL-safe language slugs', () => {

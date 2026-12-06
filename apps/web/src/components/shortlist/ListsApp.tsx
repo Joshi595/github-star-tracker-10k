@@ -3,11 +3,11 @@ import { loadExplorerData, type ExplorerData } from '../../lib/client-data';
 import { href } from '../../lib/paths';
 import {
   createList,
-  decodeShare,
   DEFAULT_LIST_ID,
   deleteList,
   encodeShare,
   renameList,
+  shareFromSearch,
   toggleRepo,
   toMarkdown,
   type Shortlist,
@@ -17,6 +17,12 @@ import { RepoRow } from '../repo/RepoRow';
 import { TrashIcon } from '../ui/icons';
 
 type Shared = Pick<Shortlist, 'name' | 'repoIds'>;
+
+/** "2 saved repositories are no longer in the dataset and are not shown." */
+function missingNote(count: number, kind: 'saved' | 'shared'): string {
+  const one = count === 1;
+  return `${count} ${kind} ${one ? 'repository is' : 'repositories are'} no longer in the dataset and ${one ? 'is' : 'are'} not shown.`;
+}
 
 /** A read-only text field with a copy button; the text stays selectable if copying is blocked. */
 function Copyable({
@@ -71,6 +77,7 @@ export function ListsApp() {
   const [failed, setFailed] = useState(false);
   const [activeId, setActiveId] = useState(DEFAULT_LIST_ID);
   const [shared, setShared] = useState<Shared | null>(null);
+  const [brokenLink, setBrokenLink] = useState(false);
   const [newName, setNewName] = useState('');
   const [panel, setPanel] = useState<'share' | 'export' | null>(null);
   const [origin, setOrigin] = useState('');
@@ -78,8 +85,9 @@ export function ListsApp() {
   useEffect(() => {
     loadExplorerData().then(setData, () => setFailed(true));
     setOrigin(window.location.origin);
-    const encoded = new URLSearchParams(window.location.search).get('s');
-    if (encoded) setShared(decodeShare(encoded));
+    const fromLink = shareFromSearch(window.location.search);
+    if (fromLink === null) setBrokenLink(true);
+    else if (fromLink) setShared(fromLink);
   }, []);
 
   const active = lists.find((list) => list.id === activeId) ?? lists[0];
@@ -104,14 +112,36 @@ export function ListsApp() {
   };
 
   const sharedRepos = shared ? resolve(shared.repoIds) : [];
+  const sharedMissing = shared && data ? shared.repoIds.length - sharedRepos.length : 0;
   const activeRepos = active ? resolve(active.repoIds) : [];
   const missing = active && data ? active.repoIds.length - activeRepos.length : 0;
+
+  const removeActive = () => {
+    if (!active) return;
+    const count = active.repoIds.length;
+    // The lists exist only in this browser, so a deleted one cannot be recovered.
+    if (
+      count > 0 &&
+      !window.confirm(
+        `Remove ${count} saved ${count === 1 ? 'repository' : 'repositories'} from "${active.name}"? This cannot be undone.`,
+      )
+    )
+      return;
+    setLists(deleteList(lists, active.id));
+    setActiveId(DEFAULT_LIST_ID);
+    setPanel(null);
+  };
 
   return (
     <div class="lists">
       {failed && (
         <p class="notice" role="alert">
           The repository data could not be loaded. Your lists are safe; reload the page to see them.
+        </p>
+      )}
+      {brokenLink && (
+        <p class="notice" role="status">
+          This shared list link is incomplete or damaged.
         </p>
       )}
 
@@ -131,6 +161,7 @@ export function ListsApp() {
               Dismiss
             </button>
           </div>
+          {sharedMissing > 0 && <p class="hint">{missingNote(sharedMissing, 'shared')}</p>}
           {data && (
             <ol class="repo-list">
               {sharedRepos.map((repo, index) => (
@@ -207,15 +238,7 @@ export function ListsApp() {
                 >
                   Export Markdown
                 </button>
-                <button
-                  type="button"
-                  class="button button-danger"
-                  onClick={() => {
-                    setLists(deleteList(lists, active.id));
-                    setActiveId(DEFAULT_LIST_ID);
-                    setPanel(null);
-                  }}
-                >
+                <button type="button" class="button button-danger" onClick={removeActive}>
                   {active.id === DEFAULT_LIST_ID ? 'Empty list' : 'Delete list'}
                 </button>
               </div>
@@ -241,13 +264,7 @@ export function ListsApp() {
               </div>
             )}
             {!data && !failed && active.repoIds.length > 0 && <p class="hint">Loading…</p>}
-            {missing > 0 && (
-              <p class="hint">
-                {missing} saved {missing === 1 ? 'repository is' : 'repositories are'} no longer in
-                the dataset and
-                {missing === 1 ? ' is' : ' are'} not shown.
-              </p>
-            )}
+            {missing > 0 && <p class="hint">{missingNote(missing, 'saved')}</p>}
 
             {data && (
               <ol class="repo-list">

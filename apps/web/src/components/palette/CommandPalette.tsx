@@ -69,7 +69,9 @@ export function CommandPalette({ pages }: Props) {
   const opener = useRef<HTMLElement | null>(null);
 
   const show = () => {
-    opener.current = document.activeElement as HTMLElement | null;
+    // Ctrl+K while already open must not make the palette its own opener.
+    const focused = document.activeElement as HTMLElement | null;
+    if (focused !== input.current) opener.current = focused;
     setQuery('');
     setActive(0);
     setOpen(true);
@@ -103,12 +105,20 @@ export function CommandPalette({ pages }: Props) {
     if (open) input.current?.focus();
   }, [open]);
 
+  // The results list scrolls; keep the option chosen with the arrow keys in view.
+  useEffect(() => {
+    document.getElementById(`palette-item-${active}`)?.scrollIntoView({ block: 'nearest' });
+  }, [active]);
+
   const items = useMemo(() => search(query, pages, data), [query, pages, data]);
   if (!open) return null;
 
   const onKeyDown = (event: KeyboardEvent) => {
-    if (event.key === 'Escape') hide();
-    else if (event.key === 'ArrowDown') {
+    if (event.key === 'Escape') {
+      // Claimed, so a drawer underneath stays open.
+      event.preventDefault();
+      hide();
+    } else if (event.key === 'ArrowDown') {
       event.preventDefault();
       setActive(Math.min(active + 1, items.length - 1));
     } else if (event.key === 'ArrowUp') {
@@ -153,18 +163,24 @@ export function CommandPalette({ pages }: Props) {
         </div>
         <ul class="palette-results" id="palette-results" role="listbox">
           {items.map((item, index) => (
+            // The link itself is the option: an option wrapping a link nests one control in
+            // another, and the group label stays out of every option's name.
             <li
               key={`${item.group}:${item.href}`}
-              id={`palette-item-${index}`}
-              role="option"
-              aria-selected={index === active}
+              role="presentation"
               class={index === active ? 'is-active' : ''}
               onMouseEnter={() => setActive(index)}
             >
               {(index === 0 || items[index - 1]?.group !== item.group) && (
                 <span class="palette-group">{item.group}</span>
               )}
-              <a href={item.href} tabIndex={-1}>
+              <a
+                href={item.href}
+                tabIndex={-1}
+                id={`palette-item-${index}`}
+                role="option"
+                aria-selected={index === active}
+              >
                 <span>{item.label}</span>
                 {item.detail && <span class="palette-detail">{item.detail}</span>}
               </a>

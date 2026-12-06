@@ -25,12 +25,14 @@ export const GET: APIRoute = ({ site }) => {
     );
 
   const feed = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${escapeXml(WEEKLY_FEED_TITLE)}</title>
     <link>${escapeXml(absolute(href('/weekly/')))}</link>
+    <atom:link href="${escapeXml(absolute(href('/weekly/feed.xml')))}" rel="self" type="application/rss+xml" />
     <description>What changed each week among GitHub repositories with 10,000+ stars.</description>
     <language>en</language>
+    <lastBuildDate>${new Date(getSnapshot().generated_at).toUTCString()}</lastBuildDate>
 ${items.join('\n')}
   </channel>
 </rss>

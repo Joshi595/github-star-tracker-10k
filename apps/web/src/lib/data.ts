@@ -122,16 +122,29 @@ export function topicPageKeys(): Set<string> {
   return topicKeys;
 }
 
-function buildTopicGroups(): Group[] {
-  const groups = new Map<string, Repo[]>();
+let topicMembers: Map<string, Repo[]> | null = null;
+
+/** Every topic in the snapshot, with the repositories that use it. */
+function membersByTopic(): Map<string, Repo[]> {
+  if (topicMembers) return topicMembers;
+  topicMembers = new Map();
   for (const repo of getSnapshot().repositories) {
     for (const topic of repo.topics) {
-      const members = groups.get(topic);
+      const members = topicMembers.get(topic);
       if (members) members.push(repo);
-      else groups.set(topic, [repo]);
+      else topicMembers.set(topic, [repo]);
     }
   }
-  return [...groups]
+  return topicMembers;
+}
+
+/** How many repositories in the snapshot use a topic. */
+export function topicCount(topic: string): number {
+  return membersByTopic().get(topic)?.length ?? 0;
+}
+
+function buildTopicGroups(): Group[] {
+  return [...membersByTopic()]
     .filter(([, repos]) => repos.length >= TOPIC_PAGE_MIN)
     .map(([topic, repos]) => ({ key: topic, label: topic, repos }))
     .sort((a, b) => b.repos.length - a.repos.length || a.key.localeCompare(b.key));

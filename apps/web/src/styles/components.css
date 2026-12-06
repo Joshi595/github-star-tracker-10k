@@ -105,7 +105,8 @@
   line-height: 18px;
 }
 
-.topic:hover {
+/* A topic too rare to search for is plain text and must not look clickable. */
+.topic:is(a, button):hover {
   background: var(--accent-bg);
   color: var(--accent);
   text-decoration: none;
@@ -733,6 +734,11 @@
 .palette-results .is-active a {
   background: var(--accent-bg);
   color: var(--accent);
+}
+
+/* --text-3 drops below 4.5:1 on the accent tint. */
+.palette-results .is-active .palette-detail {
+  color: var(--text-2);
 }
 
 .palette-group {

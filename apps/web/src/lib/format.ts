@@ -94,6 +94,16 @@ const LANGUAGE_COLORS: Record<string, string> = {
   Julia: '#a270ba',
 };
 
+/** Shortens text to at most `limit` characters, ending in "…"; never splits an emoji. */
+export function truncateText(text: string, limit: number): string {
+  const characters = Array.from(text);
+  if (characters.length <= limit) return text;
+  return `${characters
+    .slice(0, limit - 1)
+    .join('')
+    .trimEnd()}…`;
+}
+
 export function languageColor(language: string | null): string {
   return (language && LANGUAGE_COLORS[language]) || 'var(--text-3)';
 }

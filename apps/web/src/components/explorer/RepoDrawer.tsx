@@ -45,12 +45,24 @@ export function RepoDrawer({ repo, data, onClose, onOpenRepo, onTopic }: Props) 
   const panel = useRef<HTMLElement>(null);
   const domainLabels = new Map(data.index.domains.map((domain) => [domain.id, domain.label]));
 
+  // Move focus into the panel when it opens and hand it back when it closes. Declared first so
+  // it records the opener before the effect below moves focus.
+  useEffect(() => {
+    const previous = document.activeElement as HTMLElement | null;
+    panel.current?.focus();
+    return () => previous?.focus();
+  }, []);
+
   useEffect(() => {
     let current = true;
     setDetail(null);
     setFailed(false);
+    // A similar repository opens in this same panel: start it at the top, with focus inside.
+    panel.current?.focus();
+    panel.current?.querySelector('.drawer-body')?.scrollTo(0, 0);
     loadDetail(repo.id).then(
-      (loaded) => current && setDetail(loaded),
+      // `null` means the details are missing from their bucket: say so rather than load forever.
+      (loaded) => current && (loaded ? setDetail(loaded) : setFailed(true)),
       () => current && setFailed(true),
     );
     return () => {
@@ -58,12 +70,15 @@ export function RepoDrawer({ repo, data, onClose, onOpenRepo, onTopic }: Props) 
     };
   }, [repo.id]);
 
-  // Move focus into the panel when it opens and hand it back when it closes.
+  // On the document, not the panel: Escape must still work after focus has left it.
+  // An overlay above the drawer (the command palette) claims the key with preventDefault.
   useEffect(() => {
-    const previous = document.activeElement as HTMLElement | null;
-    panel.current?.focus();
-    return () => previous?.focus();
-  }, []);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !event.defaultPrevented) onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [onClose]);
 
   const similar = (detail?.similar ?? []).flatMap((id) => data.byId.get(id) ?? []);
   const topics = detail?.topics ?? repo.topics;
@@ -78,7 +93,6 @@ export function RepoDrawer({ repo, data, onClose, onOpenRepo, onTopic }: Props) 
         aria-label={`${repo.name} details`}
         tabIndex={-1}
         ref={panel}
-        onKeyDown={(event) => event.key === 'Escape' && onClose()}
       >
         <header class="drawer-head">
           <img src={`https://github.com/${repo.owner}.png?size=96`} alt="" width="40" height="40" />
