@@ -39,7 +39,7 @@ const sections = [
     id: 'climbers',
     title: 'Biggest rank climbers',
     blurb: 'Places gained in the overall star ranking.',
-    items: report.climbers.map((mover) => ({ ...mover, figure: `▲ ${formatNumber(mover.places)}` })),
+    items: report.climbers.map((mover) => ({ ...mover, figure: `+${formatNumber(mover.places)} ${mover.places === 1 ? 'place' : 'places'}` })),
     empty: 'No repository moved up the ranking in this period.',
   },
   {
@@ -61,11 +61,11 @@ const sections = [
 
 <Base title={`${weekTitle(report)} report`} description={weekSummary(report)}>
   <header class="page-head">
-    <p class="eyebrow"><a href={href('/weekly/')}>Weekly reports</a> · {weekRange(report)}</p>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/weekly/')}>Weekly reports</a></nav>
     <h1>{weekTitle(report)}</h1>
     <p class="lede">{weekSummary(report)}</p>
     <p class="hint">
-      {weekBasis(report)}
+      {`${weekRange(report)}. ${weekBasis(report)}`}
       {!report.final && ' This week is still in progress, so the figures will change until it ends.'}
     </p>
   </header>

@@ -16,7 +16,7 @@ import { HealthFacts } from '../repo/HealthFacts';
 import { RepoTools } from '../repo/RepoTools';
 import { CompareButton, SaveButton } from '../shortlist/SaveButton';
 import { SaveMenu } from '../shortlist/SaveMenu';
-import { CloseIcon, ExternalIcon } from '../ui/icons';
+import { CloseIcon, ExternalIcon, StarIcon } from '../ui/icons';
 import { Sparkline } from '../ui/Sparkline';
 
 interface Props {
@@ -225,7 +225,10 @@ export function RepoDrawer({ repo, data, onClose, onOpenRepo, onTopic }: Props) 
                 <li key={other.id}>
                   <button type="button" onClick={() => onOpenRepo(other.id)}>
                     <span class="similar-name">{other.name}</span>
-                    <span class="similar-stars">★ {formatCompact(other.stars)}</span>
+                    <span class="similar-stars">
+                      <StarIcon />
+                      {formatCompact(other.stars)}
+                    </span>
                     <span class="similar-desc">{other.description}</span>
                   </button>
                 </li>

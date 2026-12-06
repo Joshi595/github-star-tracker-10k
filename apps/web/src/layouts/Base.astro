@@ -5,7 +5,7 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/components.css';
 import { CommandPalette } from '../components/palette/CommandPalette';
-import { StarIcon } from '../components/ui/icons';
+import { SearchIcon, StarIcon } from '../components/ui/icons';
 import { getSnapshot } from '../lib/data';
 import { formatDate, formatNumber } from '../lib/format';
 import { href } from '../lib/paths';
@@ -40,6 +40,8 @@ const pageTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Top GitH
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(href('/og.png'), Astro.site);
 const palettePages = [...primaryNav, ...moreNav];
+// Narrow phones drop the first word visually so the brand and the actions share one line.
+const [brandLead, ...brandRest] = SITE_NAME.split(' ');
 const path = Astro.url.pathname;
 const isCurrent = (target: string) => (target === href('/') ? path === target : path.startsWith(target));
 ---
@@ -76,7 +78,7 @@ const isCurrent = (target: string) => (target === href('/') ? path === target : 
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="topbar">
       <div class="shell topbar-inner">
-        <a class="brand" href={href('/')}>{SITE_NAME}</a>
+        <a class="brand" href={href('/')}><StarIcon /><span class="brand-lead">{brandLead} </span>{brandRest.join(' ')}</a>
         <nav class="nav" aria-label="Main">
           {primaryNav.map((item) => (
             <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
@@ -101,7 +103,8 @@ const isCurrent = (target: string) => (target === href('/') ? path === target : 
             <StarIcon />
             <span>Star</span>
           </a>
-          <button type="button" class="palette-button" data-palette-open aria-label="Quick search">
+          <button type="button" class="palette-button" data-palette-open aria-keyshortcuts="Control+K Meta+K">
+            <SearchIcon />
             <span>Search</span>
             <kbd>Ctrl K</kbd>
           </button>

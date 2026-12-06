@@ -34,7 +34,7 @@ function search(query: string, pages: Props['pages'], data: ExplorerData | null)
     ...repos.map((repo): Item => ({
       group: 'Repositories',
       label: repo.name,
-      detail: `★ ${formatCompact(repo.stars)}`,
+      detail: `${formatCompact(repo.stars)} stars`,
       href: repoPath(repo.name),
     })),
     ...matching(data.index.topics).map((topic): Item => ({
