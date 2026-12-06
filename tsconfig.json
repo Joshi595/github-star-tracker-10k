@@ -1,0 +1,10 @@
+{
+  // The end-to-end tests and the test configs. The packages and the site have their own tsconfig.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    // Playwright callbacks such as page.evaluate run in the browser.
+    "lib": ["ES2023", "DOM"],
+    "types": ["node"]
+  },
+  "include": ["e2e", "playwright.config.ts", "vitest.config.ts"]
+}

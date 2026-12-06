@@ -28,6 +28,8 @@ jobs:
 
       - run: npm run lint
 
+      - run: npm run format:check
+
       - run: npm test
 
       # The bundled sample stands in for live data, so no token is needed.
@@ -42,6 +44,18 @@ jobs:
 
       - name: End-to-end tests
         run: npm run e2e
+
+      # The site is served under /<repository>/, but the build and tests above use /.
+      - name: Links keep the project path
+        env:
+          SITE_URL: https://example.test
+          BASE_PATH: /github-star-tracker-10k/
+        run: |
+          npm run build
+          if grep -rhoE '(href|src)="/[^"/][^"]*' apps/web/dist --include='*.html' | grep -v '="/github-star-tracker-10k/' | sort -u | head -20 | grep .; then
+            echo "These links ignore BASE_PATH." >&2
+            exit 1
+          fi
 
       - uses: actions/upload-artifact@v7
         if: failure()
