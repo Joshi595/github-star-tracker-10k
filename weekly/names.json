@@ -5038,6 +5038,7 @@
 "869549554":"SWivid/F5-TTS",
 "869741127":"Flowseal/zapret-discord-youtube",
 "870189331":"simular-ai/Agent-S",
+"871368615":"NVlabs/Sana",
 "871781831":"readest/readest",
 "872119017":"D4Vinci/Scrapling",
 "872925629":"cosscom/ui",
@@ -5119,7 +5120,7 @@
 "920995405":"aureuserp/aureuserp",
 "921777121":"huggingface/open-r1",
 "925270205":"trycua/cua",
-"925273833":"reconurge/flowsint",
+"925273833":"flowsint/flowsint",
 "926087200":"xinnan-tech/xiaozhi-esp32-server",
 "926252103":"Mail-0/Zero",
 "926709003":"bytebot-ai/bytebot",
@@ -5798,6 +5799,7 @@
 "1336502227":"CopilotKit/OpenBot",
 "1339256252":"HunYiSage/dsh-purge",
 "1339970099":"peach-mitao/peach",
+"1340501779":"larashero3-dotcom/lieflat-less-ai-tone",
 "1343344945":"JiaFeiMiao-K-Cat/DiscImageStudio",
 "1346499044":"jub0t/Concat",
 "1348483831":"crmne/spotifast",
@@ -5837,6 +5839,7 @@
 "1407950271":"openai/math",
 "1407951147":"google-research/harness2",
 "1408489772":"storytold/wordcraft",
+"1409013846":"Fei-Craft/DS-Bot",
 "1409246014":"tangency-labs/solidcraft",
 "1410124849":"wheresryan22/anatomy",
 "1410961834":"BaaRai/ARTEX",
@@ -5873,5 +5876,6 @@
 "1465855400":"ItsNotRexed/Leonida",
 "1469344551":"Marvisak/VIctory",
 "1472451283":"trustno1-coder/VIctory-NVIDIA",
-"1481116531":"wrong-nebula/sculta"
+"1481116531":"wrong-nebula/sculta",
+"1484590534":"larpcity/larp"
 }
