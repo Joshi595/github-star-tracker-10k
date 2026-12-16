@@ -4592,7 +4592,7 @@
 "642323624":"XingangPan/DragGAN",
 "642497346":"langfuse/langfuse",
 "642608852":"ShishirPatil/gorilla",
-"642642539":"BradyFU/Awesome-Multimodal-Large-Language-Models",
+"642642539":"MiG-NJU/Awesome-Multimodal-Large-Language-Models",
 "642858415":"zakirullin/cognitive-load",
 "642917329":"vercel/chatbot",
 "643445235":"lobehub/lobehub",
@@ -4933,6 +4933,7 @@
 "805155266":"CherryHQ/cherry-studio",
 "806285077":"darrenburns/posting",
 "806315903":"karpathy/LLM101n",
+"806618581":"wealthfolio/wealthfolio",
 "806709826":"2noise/ChatTTS",
 "806854629":"datawhalechina/happy-llm",
 "807305060":"LMCache/LMCache",
@@ -5453,6 +5454,7 @@
 "1126407668":"fluxerapp/fluxer",
 "1126473386":"jarrodwatts/claude-hud",
 "1126947080":"obsidianmd/obsidian-skills",
+"1127001921":"PDFCraftTool/pdfcraft",
 "1127110039":"OthmanAdi/planning-with-files",
 "1127234517":"Lightricks/LTX-2",
 "1128025899":"decolua/9router",
@@ -5576,6 +5578,7 @@
 "1167965563":"openai/symphony",
 "1168481509":"open-pencil/open-pencil",
 "1168753718":"every-app/open-seo",
+"1168900408":"Gentleman-Programming/gentle-ai",
 "1168978399":"chenhg5/cc-connect",
 "1170266927":"phuryn/pm-skills",
 "1170821064":"paperclipai/paperclip",
@@ -5897,6 +5900,7 @@
 "1449548089":"ersinkoc/phonebox",
 "1449695486":"gelenmedya/rustyfiles",
 "1450525814":"Koimsurai/Arke",
+"1453604719":"Eynnzerr/TelemetryCleaner",
 "1459971684":"erkamyaman/rust-anything",
 "1461163610":"microsoft/FreeHand",
 "1465855400":"ItsNotRexed/Leonida",
@@ -5906,5 +5910,6 @@
 "1481116531":"wrong-nebula/sculta",
 "1484590534":"larpcity/larp",
 "1486230957":"skuza-oss/vodka",
-"1489890511":"tiann/iDroid"
+"1489890511":"tiann/iDroid",
+"1497050842":"walidboulanouar/freefall"
 }
