@@ -1390,7 +1390,7 @@
 "29420377":"posquit0/Awesome-CV",
 "29456624":"matiassingers/awesome-readme",
 "29514104":"decaporg/decap-cms",
-"29518121":"ShiqiYu/libfacedetection",
+"29518121":"ShiqiYu/YuNet",
 "29703871":"meta/stetho",
 "29745084":"Leantime/leantime",
 "29749635":"donnemartin/data-science-ipython-notebooks",
@@ -3329,6 +3329,7 @@
 "186024298":"nushell/nushell",
 "186036865":"altstoreio/AltStore",
 "186309296":"lettier/3d-game-shaders-for-beginners",
+"186575075":"seemoo-lab/opendrop",
 "186726606":"nusr/hacker-laws-zh",
 "186733095":"2dust/v2rayNG",
 "186754830":"umijs/qiankun",
@@ -5920,5 +5921,6 @@
 "1484590534":"larpcity/larp",
 "1486230957":"skuza-oss/vodka",
 "1489890511":"tiann/iDroid",
-"1497050842":"walidboulanouar/freefall"
+"1497050842":"walidboulanouar/freefall",
+"1500835946":"anthropics/rattle"
 }
