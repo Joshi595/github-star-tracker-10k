@@ -1,18 +1,18 @@
 # Lists by domain
 
-Generated from the 2026-12-16 snapshot. Do not edit by hand.
+Generated from the 2026-12-22 snapshot. Do not edit by hand.
 
-- [AI & Machine Learning](ai-data.md) (1,230): Models, agents, machine learning, and the tooling around them.
-- [Web & Frontend](web-product.md) (1,009): Frameworks, UI libraries, and tools for building for the web.
-- [Mobile & Desktop](mobile-desktop.md) (545): Apps, frameworks, and utilities for phones and personal computers.
+- [AI & Machine Learning](ai-data.md) (1,240): Models, agents, machine learning, and the tooling around them.
+- [Web & Frontend](web-product.md) (1,011): Frameworks, UI libraries, and tools for building for the web.
+- [Mobile & Desktop](mobile-desktop.md) (548): Apps, frameworks, and utilities for phones and personal computers.
 - [Databases & Data](data-databases.md) (239): Databases, search, streaming, analytics, and data engineering.
-- [Systems & Infrastructure](systems-infrastructure.md) (616): Cloud, containers, networking, operating systems, and hardware.
-- [Developer Tools](developer-tools.md) (372): Editors, terminals, CLIs, and tools that improve how software gets made.
+- [Systems & Infrastructure](systems-infrastructure.md) (619): Cloud, containers, networking, operating systems, and hardware.
+- [Developer Tools](developer-tools.md) (373): Editors, terminals, CLIs, and tools that improve how software gets made.
 - [Languages & Runtimes](languages-runtimes.md) (66): Programming languages, compilers, interpreters, and runtimes.
 - [Security & Privacy](security.md) (138): Security research, privacy, and defensive engineering.
-- [Creative & Media](creative-media.md) (227): Games, graphics, audio, video, and design.
-- [Finance & Crypto](finance-crypto.md) (63): Trading, quantitative finance, blockchains, and payments.
+- [Creative & Media](creative-media.md) (229): Games, graphics, audio, video, and design.
+- [Finance & Crypto](finance-crypto.md) (64): Trading, quantitative finance, blockchains, and payments.
 - [Bots & Automation](automation-bots.md) (72): Crawlers, chat bots, userscripts, and workflow automation.
 - [Productivity & Documents](productivity-documents.md) (119): Notes, documents, office formats, email, and team tools.
-- [Learning & Reference](learning.md) (340): Courses, curated lists, interview prep, and engineering knowledge.
-- [Other](other.md) (853): Projects without a strong domain signal.
+- [Learning & Reference](learning.md) (342): Courses, curated lists, interview prep, and engineering knowledge.
+- [Other](other.md) (857): Projects without a strong domain signal.
